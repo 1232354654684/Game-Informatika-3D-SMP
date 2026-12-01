@@ -46,13 +46,20 @@ export function getInitialUnlockedZones(grade: GradeLevel): string[] {
 export function createDefaultProfile(
   name: string,
   grade: GradeLevel,
-  classCode: string
+  classCode: string,
+  options?: {
+    id?: string;
+    mode?: 'solo' | 'class';
+    avatarColor?: string;
+  }
 ): PlayerProfile {
   return {
-    id: `student-${Date.now().toString(36)}`,
-    name: name.trim() || 'Petualang Informatika',
+    id: options?.id || `student-${Date.now().toString(36)}`,
+    name: name.trim().slice(0, 32) || 'Petualang Informatika',
     grade,
     classCode: classCode.trim().toUpperCase() || 'SMP-MERDEKA',
+    mode: options?.mode ?? 'solo',
+    avatarColor: options?.avatarColor ?? '#0ea5e9',
     xp: 0,
     level: 1,
     coins: 50,
@@ -170,6 +177,20 @@ const SAMPLE_STUDENTS: TeacherStudentRow[] = [
   },
 ];
 
+type ClassAttemptHook = (
+  classCode: string,
+  questionId: string,
+  zoneId: string,
+  prompt: string,
+  isCorrect: boolean
+) => void;
+
+let classAttemptHook: ClassAttemptHook | null = null;
+
+export function registerClassAttemptHook(hook: ClassAttemptHook | null): void {
+  classAttemptHook = hook;
+}
+
 class LocalStorageProgressRepository implements IProgressRepository {
   loadProfile(): PlayerProfile | null {
     try {
@@ -205,6 +226,11 @@ class LocalStorageProgressRepository implements IProgressRepository {
     prompt: string,
     isCorrect: boolean
   ): void {
+    const active = this.loadProfile();
+    if (active?.mode === 'class' && active.classCode && classAttemptHook) {
+      classAttemptHook(active.classCode, questionId, zoneId, prompt, isCorrect);
+    }
+
     try {
       const current = this.getQuestionStats();
       const idx = current.findIndex((item) => item.questionId === questionId);

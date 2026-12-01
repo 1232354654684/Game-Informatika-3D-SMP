@@ -1,5 +1,6 @@
 import type { MiniGameConfig, ZoneData, ZoneNPC } from '../types/game';
 import kelas7Zona1 from './questions/kelas7_zona1.json';
+import kelas7Zona2 from './questions/kelas7_zona2.json';
 import kelas8Zona5 from './questions/kelas8_zona5.json';
 import kelas9Zona9 from './questions/kelas9_zona9.json';
 import miniGameShowcase from './questions/mini_game_showcase.json';
@@ -67,12 +68,13 @@ function createEmptyZoneScaffold(
 }
 
 const z1 = kelas7Zona1 as ZoneJsonPayload;
+const z2 = kelas7Zona2 as ZoneJsonPayload;
 const z5 = kelas8Zona5 as ZoneJsonPayload;
 const z9 = kelas9Zona9 as ZoneJsonPayload;
 
 /**
  * Daftar lengkap 12 Zona InfoVerse SMP (Kelas 7, 8, dan 9).
- * Zona 1, Zona 5, dan Zona 9 sudah terisi penuh dari file JSON terpisah.
+ * Zona 1, 2, 5, dan 9 sudah terisi penuh dari file JSON terpisah.
  * Zona lainnya disiapkan sebagai kerangka kosong agar mudah diisi guru.
  */
 export const ALL_ZONES: ZoneData[] = [
@@ -93,19 +95,22 @@ export const ALL_ZONES: ZoneData[] = [
     miniGame: z1.miniGame,
     boss: z1.boss,
   },
-  createEmptyZoneScaffold(
-    'zona-2',
-    2,
-    7,
-    'Pulau Digital',
-    'Zona 2 · Kelas 7',
-    ['Literasi Digital', 'Aplikasi Perkantoran', 'Etika Bermedia'],
-    '#0ea5e9',
-    'digital-island',
-    { x: -26, z: -4 },
-    'Kak Maya',
-    'Pemandu Pulau Digital'
-  ),
+  {
+    id: 'zona-2',
+    number: 2,
+    grade: 7,
+    name: 'Pulau Digital',
+    subtitle: 'Zona 2 · Kelas 7',
+    topics: ['Literasi Digital', 'Aplikasi Perkantoran', 'Etika Bermedia'],
+    accentHex: '#0ea5e9',
+    buildingStyle: 'digital-island',
+    position: { x: -26, z: -4 },
+    isPopulated: true,
+    npc: z2.npc,
+    questions: z2.questions,
+    miniGame: z2.miniGame,
+    boss: z2.boss,
+  },
   createEmptyZoneScaffold(
     'zona-3',
     3,

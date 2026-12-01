@@ -5,6 +5,9 @@ interface CertificatePrintModalProps {
   studentName: string;
   profile: PlayerProfile;
   zone: ZoneData;
+  studentGrade?: number;
+  studentClassCode?: string;
+  overrideScore?: number;
   onClose: () => void;
 }
 
@@ -12,10 +15,18 @@ export function CertificatePrintModal({
   studentName,
   profile,
   zone,
+  studentGrade,
+  studentClassCode,
+  overrideScore,
   onClose,
 }: CertificatePrintModalProps) {
   const zp = profile.zoneProgress[zone.id];
-  const score = Math.max(zp?.quizBestScore || 0, zp?.bossBestScore || 0, 85);
+  const score =
+    typeof overrideScore === 'number' && overrideScore > 0
+      ? overrideScore
+      : Math.max(zp?.quizBestScore || 0, zp?.bossBestScore || 0, 85);
+  const displayGrade = studentGrade ?? profile.grade;
+  const displayClassCode = studentClassCode ?? profile.classCode;
   const dateStr = new Date().toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'long',
@@ -74,7 +85,7 @@ export function CertificatePrintModal({
                 {studentName}
               </div>
               <div className="text-xs text-slate-500 mt-1">
-                Kelas {profile.grade} · Kode Kelas: {profile.classCode}
+                Kelas {displayGrade} · Kode Kelas: {displayClassCode}
               </div>
             </div>
 

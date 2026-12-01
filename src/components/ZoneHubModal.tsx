@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { PlayerProfile, ZoneData, ZoneProgress } from '../types/game';
 import { AdaptiveQuizView } from './AdaptiveQuizView';
+import { ILLUSTRATIONS } from './illustrations/zona2Illustrations';
 import { MiniGameRunner } from './minigames/MiniGameRunner';
 
 type ZoneTab = 'guide' | 'quiz' | 'minigame' | 'boss';
@@ -239,6 +240,48 @@ export function ZoneHubModal({
                       {zone.npc.guideSummary}
                     </p>
                   </div>
+
+                  {zone.npc.materi && zone.npc.materi.length > 0 && (
+                    <div className="space-y-3">
+                      {zone.npc.materi.map((sec) => {
+                        const IlusComponent = sec.illustrationId
+                          ? ILLUSTRATIONS[sec.illustrationId]
+                          : undefined;
+                        return (
+                          <div
+                            key={sec.id}
+                            className="bg-white border border-slate-200 rounded-xl p-4 space-y-3"
+                          >
+                            <h4 className="text-base font-bold text-slate-900">
+                              {sec.title}
+                            </h4>
+                            {IlusComponent && (
+                              <div className="space-y-1.5">
+                                <div className="max-w-md mx-auto">
+                                  <IlusComponent />
+                                </div>
+                                {sec.illustrationCaption && (
+                                  <p className="text-xs text-slate-500 text-center">
+                                    {sec.illustrationCaption}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                            <p className="text-sm text-slate-700 leading-relaxed">
+                              {sec.text}
+                            </p>
+                            {sec.bullets && sec.bullets.length > 0 && (
+                              <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700">
+                                {sec.bullets.map((b, bIdx) => (
+                                  <li key={bIdx}>{b}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     <h4 className="text-sm font-bold text-slate-800">

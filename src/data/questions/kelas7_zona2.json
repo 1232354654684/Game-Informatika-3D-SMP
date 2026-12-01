@@ -1,0 +1,325 @@
+{
+  "id": "zona-2",
+  "npc": {
+    "name": "Kak Maya",
+    "role": "Pemandu Pulau Digital",
+    "avatarColor": "#0ea5e9",
+    "greeting": "Halo, sahabat Pulau Digital! Di sini kita belajar mencari informasi secara cerdas, memakai aplikasi perkantoran, dan bersikap santun di dunia maya.",
+    "guideSummary": "Pulau Digital membekali kamu kemampuan dasar agar nyaman dan aman saat belajar daring maupun bersosialisasi di internet. Kamu akan mengenal literasi digital untuk menyaring hoaks, memilih aplikasi perkantoran sesuai tugas sekolah, serta menjaga etika dan jejak digitalmu.",
+    "keyPoints": [
+      "Literasi Digital: Kecakapan mencari, mengevaluasi kebenaran, dan membagikan informasi secara bertanggung jawab.",
+      "Cek Fakta (Anti-Hoaks): Memeriksa penulis, sumber resmi, tanggal terbit, dan keaslian foto sebelum percaya atau menyebarkan berita.",
+      "Aplikasi Perkantoran: Kumpulan perangkat lunak pengolah kata (dokumen), lembar kerja (tabel/angka), dan presentasi (slide paparan).",
+      "Netiket & Jejak Digital: Tata krama berkomunikasi daring dan rekam jejak aktivitas internet yang sulit dihapus."
+    ],
+    "materi": [
+      {
+        "id": "materi-literasi",
+        "title": "1. Literasi Digital: Cari, Cek, lalu Bagikan",
+        "illustrationId": "ilus-literasi-digital",
+        "illustrationCaption": "Alur bijak berinternet dimulai dari mencari informasi yang tepat, memeriksa fakta, baru membagikannya.",
+        "text": "Literasi digital bukan sekadar bisa membuka aplikasi atau menonton video, melainkan kemampuan memahami dan menilai informasi yang kita temui di internet. Saat mencari bahan tugas di mesin pencari, biasakan memakai kata kunci yang spesifik dan membandingkan lebih dari satu sumber. Jangan langsung percaya pada unggahan pertama yang muncul sebelum kamu memeriksa kebenarannya.",
+        "bullets": [
+          "Gunakan kata kunci yang jelas saat mencari bahan pelajaran.",
+          "Bandingkan informasi dari situs resmi sekolah, pemerintah, atau media tepercaya.",
+          "Bagikan hanya informasi yang sudah pasti benar dan bermanfaat bagi teman."
+        ]
+      },
+      {
+        "id": "materi-hoaks",
+        "title": "2. Mengenali Hoaks dengan Checklist Cek Fakta",
+        "illustrationId": "ilus-hoaks-cek-fakta",
+        "illustrationCaption": "Selalu periksa penulis, sumber resmi, tanggal terbit, dan foto berita heboh di HP-mu.",
+        "text": "Hoaks adalah berita bohong yang dibuat seolah-olah benar, sering memakai judul heboh atau iming-iming hadiah gratis supaya orang langsung menekan atau meneruskannya. Sebelum meneruskan pesan berantai di grup WA kelas, berhenti sejenak dan terapkan prinsip saring sebelum sharing. Informasi yang benar selalu mencantumkan sumber resmi yang bisa ditelusuri.",
+        "bullets": [
+          "Cek siapa penulisnya dan apakah berasal dari lembaga resmi.",
+          "Perhatikan tanggal terbit agar tidak terkecoh berita lama yang diunggah ulang.",
+          "Waspadai ajakan mendesak seperti 'sebarkan ke 10 grup sekarang'."
+        ]
+      },
+      {
+        "id": "materi-perkantoran",
+        "title": "3. Memilih Aplikasi Perkantoran yang Tepat",
+        "illustrationId": "ilus-aplikasi-perkantoran",
+        "illustrationCaption": "Tiga kelompok utama aplikasi perkantoran memiliki fungsi berbeda sesuai jenis tugas sekolah.",
+        "text": "Saat mengerjakan tugas sekolah atau mengumpulkan proyek di Google Classroom, kamu perlu memilih aplikasi perkantoran yang sesuai. Aplikasi pengolah kata cocok untuk mengetik karangan, surat izin, atau laporan tertulis yang rapi. Sementara itu, lembar kerja dipakai untuk mengolah tabel angka, dan aplikasi presentasi dipakai membuat slide untuk dipaparkan di depan kelas.",
+        "bullets": [
+          "Pengolah Kata: Menyusun laporan, makalah, dan surat resmi.",
+          "Lembar Kerja: Mencatat daftar nilai, anggaran kelas, dan menghitung data tabel.",
+          "Aplikasi Presentasi: Membuat slide ringkas berisi poin penting dan gambar saat presentasi."
+        ]
+      },
+      {
+        "id": "materi-netiket",
+        "title": "4. Etika Bermedia (Netiket) di Grup Chat & Media Sosial",
+        "illustrationId": "ilus-netiket",
+        "illustrationCaption": "Menulis pesan dengan bahasa sopan membuat diskusi grup kelas nyaman, sedangkan huruf kapital terkesan membentak.",
+        "text": "Etika di dunia digital atau netiket adalah aturan sopan santun saat berinteraksi dengan orang lain melalui layar. Di grup WA kelas maupun kolom komentar TikTok atau YouTube, tetaplah memakai kata-kata yang menghargai perasaan orang lain. Hindari menulis seluruh kalimat dengan huruf kapital karena dalam komunikasi teks hal itu dianggap seperti berteriak atau marah.",
+        "bullets": [
+          "Awali pesan kepada guru atau teman dengan salam dan kalimat yang jelas.",
+          "Hindari mengejek, menyebarkan foto teman tanpa izin, atau membalas komentar dengan kata kasar.",
+          "Perhatikan waktu saat mengirim pesan agar tidak mengganggu jam istirahat."
+        ]
+      },
+      {
+        "id": "materi-jejak",
+        "title": "5. Menjaga Jejak Digital Sejak SMP",
+        "illustrationId": "ilus-jejak-digital",
+        "illustrationCaption": "Setiap unggahan, komentar, dan foto yang kamu bagikan membentuk jejak digital yang bertahan lama.",
+        "text": "Setiap kali kamu mengunggah foto, menulis komentar, atau menyukai sebuah video, aktivitas itu meninggalkan jejak digital di internet. Walaupun suatu saat kamu menghapus unggahan tersebut, orang lain bisa saja sudah menyimpan tangkapan layarnya. Karena itu, pikirkan dampak jangka panjang sebelum menekan tombol kirim.",
+        "bullets": [
+          "Jejak digital aktif muncul dari unggahan dan komentar yang sengaja kamu buat.",
+          "Data yang sudah tersebar di internet sangat sulit dihapus sepenuhnya.",
+          "Bangun jejak digital positif lewat karya sekolah, prestasi, dan komentar yang membangun."
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "z2-q1",
+      "prompt": "Kemampuan untuk mencari, mengevaluasi kebenaran informasi, memanfaatkan teknologi secara bijak, serta berkomunikasi dengan aman di dunia maya disebut...",
+      "options": [
+        "Perakitan perangkat keras",
+        "Pemrograman sistem operasi",
+        "Literasi digital",
+        "Desain jaringan kabel"
+      ],
+      "correctIndex": 2,
+      "explanation": "Literasi digital adalah kecakapan memahami, mencari, menyaring, dan menggunakan informasi serta teknologi digital secara bijak dan bertanggung jawab. Opsi lain merujuk pada bidang perangkat keras, sistem operasi, dan jaringan fisik.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Istilah ini berkaitan dengan kemampuan 'melek' membaca dan menilai informasi di dunia digital."
+    },
+    {
+      "id": "z2-q2",
+      "prompt": "Saat mendapat tugas Bahasa Indonesia untuk menulis karangan cerita dan laporan pengamatan dalam bentuk paragraf rapi, jenis aplikasi perkantoran yang paling tepat digunakan adalah...",
+      "options": [
+        "Aplikasi pengolah kata",
+        "Aplikasi pengolah suara",
+        "Aplikasi pemutar video",
+        "Aplikasi peramban peta"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aplikasi pengolah kata memang dirancang khusus untuk membuat, menyunting, dan memformat dokumen teks seperti karangan, surat, dan laporan. Pengolah suara, pemutar video, dan peta memiliki fungsi di luar penulisan dokumen.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Fokus pada kegiatan menulis karangan dan laporan berbentuk teks paragraf."
+    },
+    {
+      "id": "z2-q3",
+      "prompt": "Mengapa menulis seluruh pesan di grup WA kelas menggunakan HURUF KAPITAL SEMUA sebaiknya dihindari dalam netiket?",
+      "options": [
+        "Karena ponsel akan langsung kehabisan baterai",
+        "Karena pesan dengan huruf besar tidak bisa dibaca guru",
+        "Karena aplikasi chat otomatis menghapus huruf kapital",
+        "Karena dalam chat teks, huruf kapital semua dianggap berteriak atau marah"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dalam tata krama komunikasi digital (netiket), mengetik seluruh kalimat dengan huruf kapital memberi kesan membentak, memaksa, atau sedang marah. Huruf kapital tidak merusak baterai dan tetap terbaca oleh sistem.",
+      "cognitive": "memahami",
+      "difficulty": 1,
+      "hint": "Pikirkan bagaimana nada baca orang lain saat melihat tulisan yang serba huruf besar semua."
+    },
+    {
+      "id": "z2-q4",
+      "prompt": "Sebuah artikel di media sosial memakai judul heboh dan foto bencana alam yang tampak dramatis. Mengapa kita perlu mengecek tanggal terbit dan sumber resminya terlebih dahulu?",
+      "options": [
+        "Agar kuota internet kita bertambah secara otomatis",
+        "Supaya kita yakin berita itu bukan hoaks atau kejadian lama yang disebar ulang",
+        "Supaya artikel tersebut langsung menjadi berita nomor satu",
+        "Agar kita bisa mengganti judulnya menjadi lebih seru"
+      ],
+      "correctIndex": 1,
+      "explanation": "Banyak hoaks memanfaatkan foto lama atau judul sensasional untuk memancing kepanikan. Mengecek tanggal dan sumber resmi memastikan informasi tersebut benar, terkini, dan dapat dipertanggungjawabkan.",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Hubungkan pemeriksaan tanggal dan sumber dengan pencegahan berita palsu atau berita lawas."
+    },
+    {
+      "id": "z2-q5",
+      "prompt": "Perbedaan utama fungsi aplikasi lembar kerja dan aplikasi presentasi saat mengerjakan proyek sekolah adalah...",
+      "options": [
+        "Lembar kerja hanya bisa dibuka di HP, sedangkan presentasi hanya di laptop",
+        "Lembar kerja untuk menggambar kartun, sedangkan presentasi untuk mengirim email",
+        "Lembar kerja mengolah data angka dalam tabel, sedangkan presentasi menyusun slide paparan",
+        "Lembar kerja tidak bisa menyimpan file, sedangkan presentasi bisa mencetak dokumen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aplikasi lembar kerja (spreadsheet) unggul dalam pengolahan angka, rumus, dan tabel data, sedangkan aplikasi presentasi dirancang untuk menampilkan poin-poin ringkas beserta visual dalam bentuk slide paparan di kelas.",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Ingat pasangan fungsinya: tabel angka berpasangan dengan lembar kerja, sedangkan slide paparan dengan presentasi."
+    },
+    {
+      "id": "z2-q6",
+      "prompt": "Kamu menerima pesan broadcast di grup WA kelas bertuliskan: 'Besok sekolah diliburkan mendadak karena cuaca, sebarkan ke 5 grup lain sekarang juga!'. Tidak ada pengumuman di situs resmi sekolah. Langkah paling bijak yang harus kamu lakukan adalah...",
+      "options": [
+        "Tidak langsung meneruskannya, lalu menanyakan kebenarannya ke wali kelas atau cek info resmi sekolah",
+        "Segera meneruskan ke 5 grup teman agar tidak ketinggalan informasi penting",
+        "Mengubah isi pesan menjadi lebih singkat lalu mengunggahnya ke status media sosial",
+        "Menyuruh semua teman mengosongkan tas sekolah malam ini juga"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ciri khas pesan hoaks adalah ajakan menyebarkan ke banyak grup tanpa sumber resmi. Sikap literasi digital yang benar adalah menahan diri untuk tidak menyebarkan dan memverifikasi langsung ke wali kelas atau kanal resmi sekolah.",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Terapkan prinsip saring sebelum sharing dan selalu pastikan lewat pihak sekolah yang berwenang."
+    },
+    {
+      "id": "z2-q7",
+      "prompt": "Kelompok Raka mendapat tugas proyek IPA: mencatat data suhu harian selama seminggu, menulis laporan lengkap hasil pengamatan, dan memaparkan hasilnya di depan kelas serta mengumpulkan file ke Google Classroom. Kombinasi aplikasi perkantoran yang paling tepat adalah...",
+      "options": [
+        "Semua bagian dikerjakan hanya memakai aplikasi pemutar musik dan kalkulator",
+        "Menulis laporan di lembar kerja, menghitung suhu di pengolah kata, dan paparan lewat catatan teks biasa",
+        "Menggambar seluruh laporan di aplikasi foto lalu mengirim tangkapan layar tanpa teks",
+        "Mencatat data suhu di lembar kerja, menulis laporan di pengolah kata, dan membuat bahan paparan di aplikasi presentasi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Setiap jenis tugas memiliki alat paling efektif: lembar kerja untuk tabel data suhu harian, pengolah kata untuk laporan tertulis yang rapi, dan aplikasi presentasi untuk slide paparan di kelas.",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "Cocokkan masing-masing kebutuhan tugas (tabel data, laporan tertulis, paparan slide) dengan aplikasi yang sesuai."
+    },
+    {
+      "id": "z2-q8",
+      "prompt": "Di grup chat kelas, seorang teman salah mengunggah file tugas lalu ada anggota lain yang menertawakan dan menuliskan komentar kasar. Sebagai siswa yang memahami netiket dan jejak digital, tindakan terbaikmu adalah...",
+      "options": [
+        "Ikut mengirim stiker tertawa agar suasana grup terasa ramai",
+        "Mengingatkan teman yang berkomentar kasar secara sopan, lalu membantu teman yang salah unggah memperbaiki pengirimannya",
+        "Mengambil tangkapan layar komentar kasar tersebut lalu menyebarkannya ke kolom komentar TikTok",
+        "Membalas dengan kalimat huruf kapital semua untuk memarahi seluruh isi grup"
+      ],
+      "correctIndex": 1,
+      "explanation": "Etika bermedia melarang perundungan siber (cyberbullying) maupun penyebaran konflik ke media sosial lain karena hanya memperburuk jejak digital. Menegur dengan santun dan membantu teman menunjukkan sikap warga digital yang positif.",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "Pilih sikap yang menghentikan perundungan secara sopan tanpa menambah jejak digital negatif."
+    }
+  ],
+  "miniGame": {
+    "type": "lari-kilat",
+    "title": "Lari Kilat: Gerbang Netiket & Cek Fakta",
+    "instruction": "Arahkan pelari ke jalur tindakan yang PALING TEPAT sebelum melewati gerbang!",
+    "rounds": [
+      {
+        "prompt": "Kamu mendapat pesan berantai hadiah pulsa gratis dari link mencurigakan. Apa tindakanmu?",
+        "lanes": [
+          "Langsung klik dan isi data",
+          "Abaikan dan jangan sebarkan",
+          "Bagikan ke grup keluarga"
+        ],
+        "correctLane": 1,
+        "explanation": "Pesan hadiah mendadak dari tautan asing berisiko hoaks atau penipuan, jadi sebaiknya diabaikan dan tidak disebarkan."
+      },
+      {
+        "prompt": "Kamu ingin mengetik surat permohonan izin tidak masuk sekolah untuk wali kelas. Aplikasi apa yang dipilih?",
+        "lanes": [
+          "Aplikasi pengolah kata",
+          "Aplikasi pengolah tabel angka",
+          "Aplikasi penyunting video"
+        ],
+        "correctLane": 0,
+        "explanation": "Surat dan dokumen teks formal paling tepat dibuat menggunakan aplikasi pengolah kata."
+      },
+      {
+        "prompt": "Saat akan mengirim pesan bertanya tugas kepada guru melalui chat pada malam hari, sikap netiket yang baik adalah...",
+        "lanes": [
+          "Kirim spam tanda tanya berulang",
+          "Menulis dengan HURUF KAPITAL",
+          "Beri salam sopan dan sebut nama"
+        ],
+        "correctLane": 2,
+        "explanation": "Mengucapkan salam, memperkenalkan diri dan kelas, serta memakai bahasa sopan adalah netiket chat kepada guru."
+      },
+      {
+        "prompt": "Mengapa kita perlu berhati-hati sebelum mengunggah foto atau komentar emosi di YouTube dan TikTok?",
+        "lanes": [
+          "Agar video cepat terhapus otomatis",
+          "Jejak digital sulit dihapus",
+          "Supaya kuota menjadi tidak terbatas"
+        ],
+        "correctLane": 1,
+        "explanation": "Setiap unggahan dan komentar membentuk jejak digital yang bisa tersimpan atau diabadikan orang lain dalam jangka panjang."
+      },
+      {
+        "prompt": "Kamu perlu membuat 6 slide paparan kelompok tentang hemat energi untuk dipresentasikan di kelas. Alat terbaiknya adalah...",
+        "lanes": [
+          "Kalkulator bawaan ponsel",
+          "Aplikasi pemutar musik",
+          "Aplikasi presentasi"
+        ],
+        "correctLane": 2,
+        "explanation": "Aplikasi presentasi dirancang untuk menyusun slide paparan yang ringkas, visual, dan mudah dilihat audiens."
+      },
+      {
+        "prompt": "Ada berita heboh tentang perubahan jadwal ujian sekolah tanpa nama penulis dan tanpa tanggal. Langkah pertamamu adalah...",
+        "lanes": [
+          "Cek informasi resmi sekolah",
+          "Sebar dulu baru tanya nanti",
+          "Percaya karena fotonya bagus"
+        ],
+        "correctLane": 0,
+        "explanation": "Berita tanpa penulis, tanggal, dan sumber resmi wajib diverifikasi ke kanal resmi sekolah sebelum dipercaya."
+      }
+    ],
+    "xpReward": 130
+  },
+  "boss": {
+    "title": "Tantangan Bos: Duel Fakta Melawan Raja Hoaks",
+    "bossName": "Raja Hoaks",
+    "description": "Raja Hoaks menyebarkan kabar palsu dan kekacauan di Pulau Digital! Gabungkan literasi digital, etika bermedia, dan penguasaan aplikasi perkantoran untuk mengalahkannya dalam 90 detik.",
+    "timeLimitSeconds": 90,
+    "badgeId": "badge-z2-literasi",
+    "badgeName": "Penjaga Pulau Digital",
+    "xpReward": 200,
+    "coinReward": 100,
+    "questions": [
+      {
+        "id": "z2-b1",
+        "prompt": "Raja Hoaks menyebarkan tangkapan layar pengumuman lomba berhadiah di grup WA kelas tanpa tautan situs resmi, dan salah satu teman langsung menuliskan komentar mengejek teman lain yang ragu. Tindakan terbaik untuk mematahkan jebakan ini adalah...",
+        "options": [
+          "Ikut membagikan tangkapan layar tersebut agar semua orang bisa menilai sendiri",
+          "Membalas ejekan dengan huruf kapital agar teman yang ragu berani melawan",
+          "Mengajak teman mengecek kebenaran lomba di situs resmi penyelenggara dan menjaga diskusi grup tetap sopan",
+          "Menghapus diri dari grup kelas tanpa memberi penjelasan apa pun"
+        ],
+        "correctIndex": 2,
+        "explanation": "Menggabungkan cek fakta ke sumber resmi sekaligus menjaga etika komunikasi di grup kelas menghentikan penyebaran hoaks dan perundungan sekaligus.",
+        "cognitive": "menerapkan",
+        "difficulty": 2,
+        "hint": "Cari jawaban yang menyelesaikan masalah kebenaran informasi sekaligus menjaga sopan santun di grup."
+      },
+      {
+        "id": "z2-b2",
+        "prompt": "Untuk membantah berita bohong tentang data jumlah sampah plastik di sekolah, OSIS mengumpulkan data hasil timbang harian, lalu membuat laporan resmi dan bahan paparan saat upacara. Jika ingin mengirim file yang rapi ke Google Classroom, langkah kerja yang paling tepat adalah...",
+        "options": [
+          "Mengolah angka harian di lembar kerja, menyusun laporan di pengolah kata, dan membuat slide di aplikasi presentasi",
+          "Menulis seluruh angka, grafik, dan slide paparan secara manual di kolom komentar grup chat",
+          "Mengirim foto tulisan tangan buram ke media sosial agar cepat viral tanpa diolah",
+          "Mengubah judul laporan menjadi kalimat sensasional agar semua siswa langsung takut"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fakta yang kuat didukung data akurat dari lembar kerja, narasi terstruktur di pengolah kata, serta penyajian jelas lewat aplikasi presentasi.",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Pilih alur kerja yang memanfaatkan ketiga aplikasi perkantoran sesuai tugasnya masing-masing."
+      },
+      {
+        "id": "z2-b3",
+        "prompt": "Seorang siswa pernah menulis komentar kasar di kolom video TikTok sekolah tahun lalu, lalu hari ini ia sadar dan ingin memperbaikinya karena jejak digital tetap berdampak pada reputasinya. Sikap warga digital yang paling bertanggung jawab adalah...",
+        "options": [
+          "Membuat akun baru setiap minggu agar bisa terus berkomentar kasar tanpa ketahuan",
+          "Menghapus komentar lama tersebut, meminta maaf jika perlu, dan mulai membangun jejak digital positif lewat karya yang sopan",
+          "Menyalahkan teman lain dan mengatakan akunnya pasti diretas padahal tidak",
+          "Membiarkan komentar itu sambil berharap tidak ada yang pernah membaca kolom komentar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Meskipun jejak digital sulit hilang sepenuhnya jika sudah tersimpan pihak lain, mengakui kesalahan, menghapus konten negatif, dan konsisten membuat konten positif adalah langkah etis yang tepat.",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Pilih tindakan jujur yang memperbaiki kesalahan masa lalu dan membangun rekam jejak baik ke depan."
+      }
+    ]
+  }
+}

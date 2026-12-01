@@ -1,0 +1,237 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: tolak semua akses secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidClassCode(code) {
+      return code is string && code.size() == 6 && code.matches('^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isTeacherAuth() {
+      return isSignedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isClassOwner(classCode) {
+      return isTeacherAuth()
+        && exists(/databases/$(database)/documents/classes/$(classCode))
+        && get(/databases/$(database)/documents/classes/$(classCode)).data.teacherUid == request.auth.uid;
+    }
+
+    function isClassMember(classCode) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/classes/$(classCode)/members/$(request.auth.uid));
+    }
+
+    function isValidClassDoc(data) {
+      return data.keys().hasAll(['teacherUid', 'className', 'grade', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['teacherUid', 'className', 'grade', 'status', 'createdAt', 'updatedAt'])
+        && data.teacherUid is string
+        && data.teacherUid == request.auth.uid
+        && data.className is string
+        && data.className.size() >= 1
+        && data.className.size() <= 60
+        && data.grade in [7, 8, 9]
+        && data.status in ['open', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemberSchema(data, memberUid) {
+      return data.keys().hasAll([
+          'uid', 'name', 'grade', 'xp', 'level', 'coins',
+          'badges', 'badgesCount', 'completedZonesCount',
+          'zoneScores', 'averageScore', 'avatarColor',
+          'unlockedZones', 'zoneProgress', 'lastSeen'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'grade', 'xp', 'level', 'coins',
+          'badges', 'badgesCount', 'completedZonesCount',
+          'zoneScores', 'averageScore', 'avatarColor',
+          'unlockedZones', 'zoneProgress', 'lastSeen'
+        ])
+        && data.uid is string
+        && data.uid == memberUid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 32
+        && data.grade in [7, 8, 9]
+        && data.xp is int
+        && data.xp >= 0
+        && data.xp <= 100000
+        && data.level is int
+        && data.level >= 1
+        && data.level <= 100
+        && data.coins is int
+        && data.coins >= 0
+        && data.coins <= 100000
+        && data.badges is list
+        && data.badges.size() <= 24
+        && (data.badges.size() == 0 || data.badges[0] is string)
+        && data.badgesCount is int
+        && data.badgesCount >= 0
+        && data.badgesCount <= 24
+        && data.completedZonesCount is int
+        && data.completedZonesCount >= 0
+        && data.completedZonesCount <= 12
+        && data.zoneScores is map
+        && data.zoneScores.size() <= 12
+        && data.averageScore is int
+        && data.averageScore >= 0
+        && data.averageScore <= 100
+        && data.avatarColor is string
+        && data.avatarColor.size() >= 4
+        && data.avatarColor.size() <= 16
+        && data.unlockedZones is list
+        && data.unlockedZones.size() >= 1
+        && data.unlockedZones.size() <= 24
+        && data.unlockedZones[0] is string
+        && data.zoneProgress is map
+        && data.zoneProgress.size() <= 12
+        && data.lastSeen is timestamp;
+    }
+
+    function isValidQuestionStatDoc(data, questionId) {
+      return data.keys().hasAll(['questionId', 'zoneId', 'prompt', 'attempts', 'wrongCount', 'updatedAt'])
+        && data.keys().hasOnly(['questionId', 'zoneId', 'prompt', 'attempts', 'wrongCount', 'updatedAt'])
+        && data.questionId is string
+        && data.questionId == questionId
+        && data.zoneId is string
+        && data.zoneId.size() >= 1
+        && data.zoneId.size() <= 64
+        && data.prompt is string
+        && data.prompt.size() >= 1
+        && data.prompt.size() <= 300
+        && data.attempts is int
+        && data.attempts >= 1
+        && data.wrongCount is int
+        && data.wrongCount >= 0
+        && data.wrongCount <= data.attempts
+        && data.updatedAt is timestamp;
+    }
+
+    match /classes/{classCode} {
+      // Siswa yang sudah sign-in boleh cek status satu kode kelas spesifik (tanpa PII)
+      allow get: if isSignedIn() && isValidClassCode(classCode);
+      // Guru hanya boleh melihat daftar kelas miliknya sendiri
+      allow list: if isTeacherAuth() && resource.data.teacherUid == request.auth.uid;
+
+      allow create: if isTeacherAuth()
+        && isValidClassCode(classCode)
+        && isValidClassDoc(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isClassOwner(classCode)
+        && isValidClassCode(classCode)
+        && isValidClassDoc(incoming())
+        && incoming().teacherUid == existing().teacherUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['className', 'grade', 'status', 'updatedAt']);
+
+      allow delete: if isClassOwner(classCode) && isValidClassCode(classCode);
+
+      match /members/{memberUid} {
+        allow get: if isSignedIn()
+          && isValidClassCode(classCode)
+          && isValidId(memberUid)
+          && (isClassOwner(classCode) || request.auth.uid == memberUid || isClassMember(classCode));
+
+        allow list: if isSignedIn()
+          && isValidClassCode(classCode)
+          && (isClassOwner(classCode) || isClassMember(classCode));
+
+        allow create: if isSignedIn()
+          && isValidClassCode(classCode)
+          && isValidId(memberUid)
+          && exists(/databases/$(database)/documents/classes/$(classCode))
+          && isValidMemberSchema(incoming(), memberUid)
+          && incoming().lastSeen == request.time
+          && (
+            (
+              request.auth.uid == memberUid
+              && get(/databases/$(database)/documents/classes/$(classCode)).data.status == 'open'
+              && incoming().xp <= 500
+              && incoming().level <= 5
+            )
+            || isClassOwner(classCode)
+          );
+
+        allow update: if isSignedIn()
+          && isValidClassCode(classCode)
+          && isValidId(memberUid)
+          && request.auth.uid == memberUid
+          && isValidMemberSchema(incoming(), memberUid)
+          && incoming().uid == existing().uid
+          && incoming().xp >= existing().xp
+          && incoming().xp <= existing().xp + 1000
+          && incoming().level >= existing().level
+          && incoming().level <= existing().level + 5
+          && incoming().lastSeen == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'grade', 'xp', 'level', 'coins',
+            'badges', 'badgesCount', 'completedZonesCount',
+            'zoneScores', 'averageScore', 'avatarColor',
+            'unlockedZones', 'zoneProgress', 'lastSeen'
+          ]);
+
+        allow delete: if isClassOwner(classCode)
+          && isValidClassCode(classCode)
+          && isValidId(memberUid);
+      }
+
+      match /questionStats/{questionId} {
+        allow get, list: if isClassOwner(classCode) && isValidClassCode(classCode);
+
+        allow create: if isSignedIn()
+          && isValidClassCode(classCode)
+          && isValidId(questionId)
+          && isValidQuestionStatDoc(incoming(), questionId)
+          && incoming().updatedAt == request.time
+          && (
+            (isClassMember(classCode) && incoming().attempts <= 5 && incoming().wrongCount <= 5)
+            || isClassOwner(classCode)
+          );
+
+        allow update: if isSignedIn()
+          && isValidClassCode(classCode)
+          && isValidId(questionId)
+          && (isClassMember(classCode) || isClassOwner(classCode))
+          && isValidQuestionStatDoc(incoming(), questionId)
+          && incoming().questionId == existing().questionId
+          && incoming().zoneId == existing().zoneId
+          && incoming().attempts >= existing().attempts
+          && incoming().attempts <= existing().attempts + 5
+          && incoming().wrongCount >= existing().wrongCount
+          && incoming().wrongCount <= existing().wrongCount + 5
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['attempts', 'wrongCount', 'prompt', 'updatedAt']);
+
+        allow delete: if isClassOwner(classCode)
+          && isValidClassCode(classCode)
+          && isValidId(questionId);
+      }
+    }
+  }
+}

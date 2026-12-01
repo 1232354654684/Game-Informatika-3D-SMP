@@ -138,6 +138,15 @@ export interface BossChallenge {
   questions: Question[];
 }
 
+export interface MateriSection {
+  id: string;
+  title: string;
+  text: string;
+  bullets?: string[];
+  illustrationId?: string;
+  illustrationCaption?: string;
+}
+
 export interface ZoneNPC {
   name: string;
   role: string;
@@ -145,6 +154,7 @@ export interface ZoneNPC {
   greeting: string;
   guideSummary: string;
   keyPoints: string[];
+  materi?: MateriSection[];
 }
 
 export interface ZonePosition3D {
@@ -186,11 +196,27 @@ export interface QuestionAttemptStat {
   wrongCount: number;
 }
 
+export type PlayMode = 'solo' | 'class';
+
+export type ClassStatus = 'open' | 'closed';
+
+export interface ClassRoom {
+  classCode: string;
+  teacherUid: string;
+  className: string;
+  grade: GradeLevel;
+  status: ClassStatus;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface PlayerProfile {
   id: string;
   name: string;
   grade: GradeLevel;
   classCode: string;
+  mode?: PlayMode;
+  avatarColor?: string;
   xp: number;
   level: number;
   coins: number;
@@ -209,6 +235,7 @@ export interface LeaderboardEntry {
   xp: number;
   level: number;
   badgesCount: number;
+  avatarColor?: string;
   isCurrentUser?: boolean;
 }
 
@@ -222,4 +249,5 @@ export interface TeacherStudentRow {
   completedZonesCount: number;
   averageScore: number;
   zoneScores: Record<string, number>;
+  lastSeen?: string;
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RefreshCw, Volume2, VolumeX, X } from 'lucide-react';
+import { RefreshCw, Users, Volume2, VolumeX, X } from 'lucide-react';
 import { getInitialUnlockedZones } from '../services/storage';
 import type { GradeLevel, PlayerProfile } from '../types/game';
 
@@ -17,6 +17,7 @@ export function SettingsModal({
   onResetAll,
 }: SettingsModalProps) {
   const [confirmReset, setConfirmReset] = useState(false);
+  const isClassMode = profile.mode === 'class';
 
   function handleChangeGrade(grade: GradeLevel) {
     const mergedUnlocked = Array.from(
@@ -45,28 +46,49 @@ export function SettingsModal({
         </div>
 
         <div className="p-5 space-y-5">
-          {/* Grade Switch */}
-          <div>
-            <div className="text-sm font-bold text-slate-900 mb-2">
-              Ganti Fokus Kelas
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {([7, 8, 9] as GradeLevel[]).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => handleChangeGrade(g)}
-                  className={`min-h-[42px] rounded-xl border-2 text-sm font-bold cursor-pointer ${
-                    profile.grade === g
-                      ? 'border-sky-600 bg-sky-50 text-sky-900'
-                      : 'border-slate-200 bg-white text-slate-700'
-                  }`}
-                >
-                  Kelas {g}
-                </button>
-              ))}
+          {/* Active Mode Info */}
+          <div className="p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Users className="w-5 h-5 text-sky-600 shrink-0" />
+              <div>
+                <div className="text-sm font-bold text-slate-900">
+                  {isClassMode
+                    ? `Mode Kelas · Kode ${profile.classCode}`
+                    : 'Mode Mandiri (Solo)'}
+                </div>
+                <div className="text-xs text-slate-600">
+                  {isClassMode
+                    ? 'Progres belajarmu otomatis tersinkron ke kelas guru.'
+                    : 'Progres tersimpan lokal di perangkat ini.'}
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Grade Switch */}
+          {!isClassMode && (
+            <div>
+              <div className="text-sm font-bold text-slate-900 mb-2">
+                Ganti Fokus Kelas
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {([7, 8, 9] as GradeLevel[]).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => handleChangeGrade(g)}
+                    className={`min-h-[42px] rounded-xl border-2 text-sm font-bold cursor-pointer ${
+                      profile.grade === g
+                        ? 'border-sky-600 bg-sky-50 text-sky-900'
+                        : 'border-slate-200 bg-white text-slate-700'
+                    }`}
+                  >
+                    Kelas {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Sound Toggle */}
           <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -134,7 +156,7 @@ export function SettingsModal({
             </div>
           </div>
 
-          {/* Reset Progress */}
+          {/* Reset / Switch Account */}
           <div className="pt-2 border-t border-slate-200">
             {!confirmReset ? (
               <button
@@ -143,13 +165,18 @@ export function SettingsModal({
                 className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
-                <span>Ganti Akun / Reset Progres</span>
+                <span>
+                  {isClassMode
+                    ? 'Keluar dari Kelas / Ganti Akun'
+                    : 'Ganti Akun / Reset Progres'}
+                </span>
               </button>
             ) : (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2.5">
                 <p className="text-xs font-semibold text-rose-900">
-                  Yakin ingin menghapus progres di perangkat ini dan mulai dari
-                  awal?
+                  {isClassMode
+                    ? 'Kamu akan kembali ke layar awal. Jika masuk lagi dengan kode yang sama di perangkat ini, progresmu tetap tersimpan.'
+                    : 'Yakin ingin menghapus progres di perangkat ini dan mulai dari awal?'}
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -164,7 +191,7 @@ export function SettingsModal({
                     onClick={onResetAll}
                     className="flex-1 min-h-[38px] rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer"
                   >
-                    Ya, Reset
+                    Ya, Lanjut
                   </button>
                 </div>
               </div>

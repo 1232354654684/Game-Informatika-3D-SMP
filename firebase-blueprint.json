@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Kelas Informatika SMP yang dibuat oleh guru dengan kode kelas 6 karakter unik.",
+      "type": "object",
+      "properties": {
+        "teacherUid": {
+          "type": "string",
+          "description": "UID Firebase Auth guru pemilik kelas.",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas yang dibuat guru (misalnya Informatika 7A).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "grade": {
+          "type": "number",
+          "description": "Tingkat kelas SMP (7, 8, atau 9)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status pendaftaran kelas.",
+          "enum": ["open", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server saat kelas dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server saat kelas diperbarui."
+        }
+      },
+      "required": ["teacherUid", "className", "grade", "status", "createdAt", "updatedAt"]
+    },
+    "ClassMember": {
+      "title": "ClassMember",
+      "description": "Profil progres siswa yang tergabung dalam sebuah kelas (tanpa PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID Anonymous Auth siswa.",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama panggilan siswa.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "grade": {
+          "type": "number",
+          "description": "Kelas siswa (7, 8, atau 9)."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total XP siswa."
+        },
+        "level": {
+          "type": "number",
+          "description": "Level siswa saat ini."
+        },
+        "coins": {
+          "type": "number",
+          "description": "Jumlah koin siswa."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Daftar ID lencana yang diperoleh siswa."
+        },
+        "badgesCount": {
+          "type": "number",
+          "description": "Jumlah lencana yang diperoleh siswa."
+        },
+        "completedZonesCount": {
+          "type": "number",
+          "description": "Jumlah zona yang sudah diselesaikan hingga Boss Challenge."
+        },
+        "zoneScores": {
+          "type": "object",
+          "description": "Peta nilai kuis terbaik per zona."
+        },
+        "averageScore": {
+          "type": "number",
+          "description": "Rata-rata nilai kuis siswa (0-100)."
+        },
+        "avatarColor": {
+          "type": "string",
+          "description": "Warna avatar blok siswa dalam format hex.",
+          "maxLength": 16
+        },
+        "unlockedZones": {
+          "type": "array",
+          "description": "Daftar ID zona yang sudah terbuka."
+        },
+        "zoneProgress": {
+          "type": "object",
+          "description": "Detail progres tiap zona."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu terakhir siswa aktif di kelas."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "grade",
+        "xp",
+        "level",
+        "coins",
+        "badges",
+        "badgesCount",
+        "completedZonesCount",
+        "zoneScores",
+        "averageScore",
+        "avatarColor",
+        "unlockedZones",
+        "zoneProgress",
+        "lastSeen"
+      ]
+    },
+    "QuestionStat": {
+      "title": "QuestionStat",
+      "description": "Statistik agregat percobaan dan kesalahan soal pada sebuah kelas.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "description": "ID unik soal.",
+          "maxLength": 64
+        },
+        "zoneId": {
+          "type": "string",
+          "description": "ID zona tempat soal berada.",
+          "maxLength": 64
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Cuplikan teks soal.",
+          "maxLength": 300
+        },
+        "attempts": {
+          "type": "number",
+          "description": "Total percobaan menjawab dari seluruh siswa di kelas."
+        },
+        "wrongCount": {
+          "type": "number",
+          "description": "Total jawaban salah dari seluruh siswa di kelas."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server pembaruan statistik terakhir."
+        }
+      },
+      "required": ["questionId", "zoneId", "prompt", "attempts", "wrongCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/classes/{classCode}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Dokumen kelas dengan kode kelas 6 karakter sebagai document ID."
+    },
+    "/classes/{classCode}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ClassMember" },
+      "description": "Subkoleksi anggota siswa dan progres belajar mereka di kelas."
+    },
+    "/classes/{classCode}/questionStats/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionStat" },
+      "description": "Subkoleksi statistik soal tersulit untuk dipantau guru pemilik kelas."
+    }
+  }
+}

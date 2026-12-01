@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from 'firebase/auth';
 import { CertificatePrintModal } from './components/CertificatePrintModal';
 import { GameHUD } from './components/GameHUD';
 import { InventoryModal } from './components/InventoryModal';
@@ -11,14 +12,23 @@ import { TeacherDashboardModal } from './components/TeacherDashboardModal';
 import { WorldCanvas } from './components/WorldCanvas';
 import { ZoneHubModal } from './components/ZoneHubModal';
 import { ALL_ZONES, getZoneById } from './data/zonesRegistry';
+import { isTeacherAuthUser, subscribeAuthState } from './firebase';
+import {
+  firestoreProgressRepo,
+  refreshClassProfileFromServer,
+} from './services/firebaseClass';
 import {
   calculateLevelFromXP,
   createDefaultProfile,
-  progressRepo,
   unlockNextPopulatedZone,
 } from './services/storage';
 import type { WorldEngine } from './three/WorldEngine';
-import type { GradeLevel, PlayerProfile, ZoneData } from './types/game';
+import type {
+  ClassRoom,
+  GradeLevel,
+  PlayerProfile,
+  ZoneData,
+} from './types/game';
 import { soundEngine } from './utils/sound';
 
 type ActiveModal =
@@ -32,13 +42,19 @@ type ActiveModal =
 
 export default function App() {
   const [profile, setProfile] = useState<PlayerProfile | null>(() =>
-    progressRepo.loadProfile()
+    firestoreProgressRepo.loadProfile()
   );
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
   const [nearZoneId, setNearZoneId] = useState<string | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>({ type: 'none' });
   const [certificateState, setCertificateState] = useState<{
     studentName: string;
     zone: ZoneData;
+    studentGrade?: number;
+    studentClassCode?: string;
+    overrideScore?: number;
   } | null>(null);
   const [joystickVector, setJoystickVector] = useState({ x: 0, y: 0 });
   const [rewardToast, setRewardToast] = useState<RewardNotification | null>(
@@ -48,6 +64,7 @@ export default function App() {
 
   const engineRef = useRef<WorldEngine | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const syncedStartupRef = useRef(false);
 
   useEffect(() => {
     const coarse =
@@ -58,12 +75,14 @@ export default function App() {
     setIsTouchDevice(coarse);
   }, []);
 
+  // Pantau status Firebase Auth
   useEffect(() => {
-    if (profile) {
-      soundEngine.setEnabled(profile.soundEnabled);
-      progressRepo.saveProfile(profile);
-    }
-  }, [profile]);
+    const unsub = subscribeAuthState((user) => {
+      setAuthUser(user);
+      setAuthReady(true);
+    });
+    return () => unsub();
+  }, []);
 
   const showReward = useCallback(
     (title: string, subtitle: string, isLevelUp = false) => {
@@ -82,6 +101,52 @@ export default function App() {
     },
     []
   );
+
+  // Sinkronisasi awal dengan server jika siswa membuka ulang Mode Kelas
+  useEffect(() => {
+    if (!authReady || syncedStartupRef.current) return;
+    if (!profile || profile.mode !== 'class') {
+      syncedStartupRef.current = true;
+      return;
+    }
+
+    syncedStartupRef.current = true;
+    void refreshClassProfileFromServer(profile)
+      .then((res) => {
+        if (!res.exists) {
+          firestoreProgressRepo.clearProfile();
+          setProfile(null);
+          showReward(
+            'Sesi Kelas Berakhir',
+            'Kode kelas diperbarui atau kamu dikeluarkan. Silakan gabung kembali.'
+          );
+          return;
+        }
+        if (res.profile) {
+          setProfile(res.profile);
+        }
+      })
+      .catch((err) => {
+        console.warn('Gagal menyegarkan profil kelas dari server:', err);
+      });
+  }, [authReady, profile, showReward]);
+
+  // Simpan progres lokal + debounced sync ke Firestore saat Mode Kelas
+  useEffect(() => {
+    if (profile) {
+      soundEngine.setEnabled(profile.soundEnabled);
+      firestoreProgressRepo.saveProfile(profile);
+    }
+  }, [profile]);
+
+  // Pastikan sync tertunda terkirim saat tab ditutup / berpindah halaman
+  useEffect(() => {
+    const handleFlush = () => {
+      void firestoreProgressRepo.flushSync();
+    };
+    window.addEventListener('pagehide', handleFlush);
+    return () => window.removeEventListener('pagehide', handleFlush);
+  }, []);
 
   const applyRewards = useCallback(
     (
@@ -147,18 +212,44 @@ export default function App() {
       .map(([id]) => id);
   }, [profile]);
 
-  const handleStartOnboarding = (
+  const handleStartSolo = (
     name: string,
     grade: GradeLevel,
     classCode: string
   ) => {
-    const fresh = createDefaultProfile(name, grade, classCode);
-    progressRepo.saveProfile(fresh);
+    const fresh = createDefaultProfile(name, grade, classCode, {
+      mode: 'solo',
+    });
+    firestoreProgressRepo.saveProfile(fresh);
     setProfile(fresh);
     soundEngine.playLevelUp();
-    // Teleport avatar in front of starting zone for selected grade
     const startZoneId =
       grade === 7 ? 'zona-1' : grade === 8 ? 'zona-5' : 'zona-9';
+    setTimeout(() => {
+      engineRef.current?.teleportToZone(startZoneId);
+    }, 80);
+  };
+
+  const handleJoinClassSuccess = (
+    joinedProfile: PlayerProfile,
+    classRoom: ClassRoom,
+    resumed: boolean
+  ) => {
+    syncedStartupRef.current = true;
+    setProfile(joinedProfile);
+    soundEngine.playLevelUp();
+    showReward(
+      resumed ? 'Selamat Datang Kembali!' : `Bergabung ke ${classRoom.className}`,
+      resumed
+        ? `Progres kamu di kelas ${classRoom.classCode} dilanjutkan.`
+        : `Kode kelas ${classRoom.classCode} · Kelas ${classRoom.grade}`
+    );
+    const startZoneId =
+      classRoom.grade === 7
+        ? 'zona-1'
+        : classRoom.grade === 8
+        ? 'zona-5'
+        : 'zona-9';
     setTimeout(() => {
       engineRef.current?.teleportToZone(startZoneId);
     }, 80);
@@ -169,6 +260,7 @@ export default function App() {
     setActiveModal({ type: 'zone', zoneId });
   }, []);
 
+  const isTeacherUser = isTeacherAuthUser(authUser);
   const nearZone = nearZoneId ? getZoneById(nearZoneId) ?? null : null;
   const activeZone =
     activeModal.type === 'zone'
@@ -181,6 +273,16 @@ export default function App() {
       : profile?.showTouchControls === 'off'
       ? false
       : isTouchDevice;
+
+  const certificateProfile =
+    profile ||
+    (certificateState
+      ? createDefaultProfile(
+          certificateState.studentName,
+          certificateState.zone.grade,
+          'INFOVERSE'
+        )
+      : null);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-sky-100">
@@ -202,6 +304,7 @@ export default function App() {
       {profile && (
         <GameHUD
           profile={profile}
+          isTeacherUser={isTeacherUser}
           nearZone={nearZone}
           isNearZoneUnlocked={
             nearZone ? profile.unlockedZones.includes(nearZone.id) : false
@@ -213,13 +316,23 @@ export default function App() {
           onOpenMap={() => setActiveModal({ type: 'map' })}
           onOpenInventory={() => setActiveModal({ type: 'inventory' })}
           onOpenLeaderboard={() => setActiveModal({ type: 'leaderboard' })}
-          onOpenTeacher={() => setActiveModal({ type: 'teacher' })}
+          onOpenTeacher={() => {
+            if (profile.mode === 'class' && !isTeacherUser) return;
+            setActiveModal({ type: 'teacher' });
+          }}
           onOpenSettings={() => setActiveModal({ type: 'settings' })}
         />
       )}
 
-      {/* First-visit Onboarding */}
-      {!profile && <OnboardingModal onStart={handleStartOnboarding} />}
+      {/* First-visit Onboarding (disembunyikan sementara jika Guru sedang membuka Dasbor Guru) */}
+      {!profile && activeModal.type !== 'teacher' && (
+        <OnboardingModal
+          authUser={authUser}
+          onStartSolo={handleStartSolo}
+          onJoinClassSuccess={handleJoinClassSuccess}
+          onOpenTeacherDashboard={() => setActiveModal({ type: 'teacher' })}
+        />
+      )}
 
       {/* Zone Mission Hub Modal */}
       {profile && activeZone && (
@@ -334,7 +447,7 @@ export default function App() {
         />
       )}
 
-      {/* Local Leaderboard */}
+      {/* Leaderboard (Real-time Classmates in Class Mode, Local in Solo Mode) */}
       {profile && activeModal.type === 'leaderboard' && (
         <LeaderboardModal
           profile={profile}
@@ -342,13 +455,19 @@ export default function App() {
         />
       )}
 
-      {/* Teacher Dashboard */}
-      {profile && activeModal.type === 'teacher' && (
+      {/* Teacher Dashboard (Protected by Google Teacher Auth) */}
+      {activeModal.type === 'teacher' && (
         <TeacherDashboardModal
-          profile={profile}
+          authUser={authUser}
           onClose={() => setActiveModal({ type: 'none' })}
-          onPrintCertificateForStudent={(studentName, zone) =>
-            setCertificateState({ studentName, zone })
+          onPrintCertificateForStudent={(studentName, zone, meta) =>
+            setCertificateState({
+              studentName,
+              zone,
+              studentGrade: meta?.grade,
+              studentClassCode: meta?.classCode,
+              overrideScore: meta?.score,
+            })
           }
         />
       )}
@@ -360,7 +479,7 @@ export default function App() {
           onClose={() => setActiveModal({ type: 'none' })}
           onUpdateProfile={(next) => setProfile(next)}
           onResetAll={() => {
-            progressRepo.clearProfile();
+            firestoreProgressRepo.clearProfile();
             setProfile(null);
             setActiveModal({ type: 'none' });
           }}
@@ -368,11 +487,14 @@ export default function App() {
       )}
 
       {/* Printable / PDF Certificate */}
-      {profile && certificateState && (
+      {certificateState && certificateProfile && (
         <CertificatePrintModal
           studentName={certificateState.studentName}
-          profile={profile}
+          profile={certificateProfile}
           zone={certificateState.zone}
+          studentGrade={certificateState.studentGrade}
+          studentClassCode={certificateState.studentClassCode}
+          overrideScore={certificateState.overrideScore}
           onClose={() => setCertificateState(null)}
         />
       )}
