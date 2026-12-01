@@ -1,0 +1,178 @@
+{
+  "id": "zona-1",
+  "npc": {
+    "name": "Pak Kompi",
+    "role": "Arsitek Berpikir Komputasional",
+    "avatarColor": "#0284c7",
+    "greeting": "Halo, petualang muda! Selamat datang di Kota Berpikir Komputasional. Di sini kita melatih cara berpikir sistematis ala ilmuwan komputer.",
+    "guideSummary": "Berpikir komputasional bukan berarti kita harus selalu memakai komputer, melainkan cara memecahkan masalah kompleks menjadi langkah-langkah logis yang mudah dijalankan manusia maupun mesin.",
+    "keyPoints": [
+      "Dekomposisi: Memecah masalah besar menjadi bagian-bagian kecil yang lebih mudah dikelola.",
+      "Pengenalan Pola: Mencari kesamaan atau keteraturan dari data atau masalah sebelumnya.",
+      "Abstraksi: Menyaring informasi penting dan mengabaikan detail yang tidak relevan.",
+      "Algoritma: Menyusun langkah-langkah penyelesaian yang terurut, jelas, dan logis."
+    ]
+  },
+  "questions": [
+    {
+      "id": "z1-q1",
+      "prompt": "Proses memecah masalah besar yang rumit menjadi bagian-bagian kecil agar lebih mudah diselesaikan disebut...",
+      "options": ["Dekomposisi", "Abstraksi", "Algoritma", "Kompilasi"],
+      "correctIndex": 0,
+      "explanation": "Dekomposisi adalah teknik memecah persoalan besar menjadi sub-masalah kecil yang lebih mudah dipahami dan dikerjakan satu per satu.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Ingat kata dasar 'komposisi' yang berarti susunan; kalau dipecah berarti 'de-...'."
+    },
+    {
+      "id": "z1-q2",
+      "prompt": "Saat membuat jadwal piket kelas, kamu menyadari bahwa setiap hari Senin selalu ada 4 siswa yang datang lebih awal karena rumah mereka dekat sekolah. Kebiasaan menemukan keteraturan ini termasuk tahap...",
+      "options": ["Abstraksi", "Pengenalan Pola", "Debugging", "Enkripsi"],
+      "correctIndex": 1,
+      "explanation": "Mengamati kesamaan atau kecenderungan yang berulang (setiap Senin selalu ada kondisi yang sama) adalah contoh Pengenalan Pola.",
+      "cognitive": "memahami",
+      "difficulty": 1,
+      "hint": "Fokus pada kata 'selalu berulang' dan 'kesamaan kejadian'."
+    },
+    {
+      "id": "z1-q3",
+      "prompt": "Ketika menggambar peta rute menuju rumah teman di buku catatan, kamu hanya menggambar nama jalan utama dan belokan penting tanpa menggambar warna pagar setiap rumah. Tindakan ini menerapkan konsep...",
+      "options": ["Dekomposisi", "Pengulangan", "Abstraksi", "Simulasi"],
+      "correctIndex": 2,
+      "explanation": "Abstraksi berarti berfokus pada informasi penting (rute jalan dan belokan) serta mengabaikan detail yang tidak perlu (warna pagar rumah).",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Konsep ini menyaring detail yang kurang relevan agar inti masalah terlihat jelas."
+    },
+    {
+      "id": "z1-q4",
+      "prompt": "Manakah urutan algoritma yang paling tepat untuk membuat teh manis hangat?",
+      "options": [
+        "Tuang air panas -> Masukkan teh -> Aduk -> Siapkan gelas",
+        "Siapkan gelas -> Masukkan teh & gula -> Tuang air panas -> Aduk hingga larut",
+        "Aduk hingga larut -> Siapkan gelas -> Tuang air panas -> Masukkan gula",
+        "Masukkan gula -> Aduk -> Siapkan gelas -> Tuang air panas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Algoritma harus berurutan secara logis. Gelas harus disiapkan dulu sebelum bahan dimasukkan, lalu dituang air panas dan diaduk.",
+      "cognitive": "menerapkan",
+      "difficulty": 1,
+      "hint": "Pikirkan langkah paling awal sebelum menuang air atau bahan."
+    },
+    {
+      "id": "z1-q5",
+      "prompt": "Panitia OSIS ingin mengadakan lomba 17-an. Mereka membagi tugas menjadi tim konsumsi, tim perlombaan, tim dokumentasi, dan tim kebersihan. Strategi berpikir komputasional yang digunakan adalah...",
+      "options": ["Algoritma", "Abstraksi", "Dekomposisi", "Pengenalan Pola"],
+      "correctIndex": 2,
+      "explanation": "Membagi acara besar menjadi beberapa tim tugas kecil yang spesifik merupakan penerapan dekomposisi.",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Acara besar dipecah menjadi beberapa bagian tugas yang terpisah."
+    },
+    {
+      "id": "z1-q6",
+      "prompt": "Perhatikan deret angka berikut: 3, 6, 12, 24, ..., 96. Dengan pengenalan pola, angka yang tepat untuk mengisi titik-titik adalah...",
+      "options": ["36", "48", "50", "60"],
+      "correctIndex": 1,
+      "explanation": "Polanya adalah setiap angka dikalikan 2 dari angka sebelumnya (3x2=6, 6x2=12, 12x2=24, maka 24x2=48).",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Coba bandingkan hubungan perkalian antara satu angka dengan angka berikutnya."
+    },
+    {
+      "id": "z1-q7",
+      "prompt": "Seorang programmer menuliskan resep langkah demi langkah yang pasti berhenti dan menghasilkan solusi yang benar. Syarat utama algoritma yang baik adalah...",
+      "options": [
+        "Langkah boleh membingungkan asal panjang",
+        "Harus memakai bahasa Inggris",
+        "Langkah harus jelas, terurut, dan memiliki akhir (terminasi)",
+        "Harus selalu membutuhkan koneksi internet"
+      ],
+      "correctIndex": 2,
+      "explanation": "Algoritma yang baik harus jelas (tidak ambigu), logis/terurut, dan pasti berhenti setelah menghasilkan keluaran (output).",
+      "cognitive": "memahami",
+      "difficulty": 3,
+      "hint": "Apakah langkah yang berputar tanpa henti bisa disebut algoritma yang baik?"
+    },
+    {
+      "id": "z1-q8",
+      "prompt": "Jika sebuah robot pembersih lantai diprogram: (1) Maju sampai menyentuh dinding, (2) Putar kanan 90 derajat, (3) Ulangi. Jika robot diletakkan di sudut ruangan menghadap dinding di depannya, apa yang terjadi?",
+      "options": [
+        "Robot langsung menyentuh dinding, putar kanan 90 derajat, lalu maju menyusuri sisi berikutnya",
+        "Robot diam saja selamanya",
+        "Robot mundur ke belakang",
+        "Robot berputar 360 derajat di tempat tanpa maju"
+      ],
+      "correctIndex": 0,
+      "explanation": "Saat menghadapi dinding, langkah (1) langsung terpenuhi sehingga robot menjalankan langkah (2) yaitu putar kanan 90 derajat, lalu mengulangi langkah (1) di arah baru.",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "Ikuti instruksi nomor 1, 2, dan 3 secara berurutan dari kondisi awal robot."
+    }
+  ],
+  "miniGame": {
+    "type": "susun-algoritma",
+    "title": "Susun Algoritma: Mengirim Tugas via Portal Sekolah",
+    "instruction": "Susun langkah-langkah di bawah ini dari urutan PERTAMA (atas) hingga TERAKHIR (bawah) agar Raka berhasil mengumpulkan tugas Informatika!",
+    "correctSteps": [
+      "Buka browser di laptop dan masuk ke portal belajar sekolah",
+      "Login menggunakan akun siswa dan kata sandi yang benar",
+      "Pilih mata pelajaran Informatika lalu buka menu Tugas Bab 1",
+      "Unggah file tugas berformat PDF yang sudah diperiksa",
+      "Klik tombol Kirim Tugas dan pastikan status berubah menjadi Terkumpul"
+    ],
+    "xpReward": 120
+  },
+  "boss": {
+    "title": "Tantangan Bos: Penjaga Labirin Algoritma",
+    "bossName": "Golem Logika",
+    "description": "Golem Logika menguji ketangkasanmu menggabungkan keempat pilar Berpikir Komputasional dalam waktu 90 detik!",
+    "timeLimitSeconds": 90,
+    "badgeId": "badge-z1-komputasional",
+    "badgeName": "Arsitek Logika Muda",
+    "xpReward": 200,
+    "coinReward": 100,
+    "questions": [
+      {
+        "id": "z1-b1",
+        "prompt": "Kamu ingin membuat aplikasi penghitung uang jajan harian. Fitur mana yang boleh diabaikan saat merancang tahap abstraksi?",
+        "options": [
+          "Tanggal dan nominal pengeluaran",
+          "Kategori makanan atau alat tulis",
+          "Merek sepatu penjual di kantin",
+          "Total sisa uang saku harian"
+        ],
+        "correctIndex": 2,
+        "explanation": "Merek sepatu penjual tidak memengaruhi perhitungan uang jajan, sehingga bisa diabaikan dalam tahap abstraksi.",
+        "cognitive": "menerapkan",
+        "difficulty": 2,
+        "hint": "Pilih informasi yang sama sekali tidak dipakai untuk menghitung uang."
+      },
+      {
+        "id": "z1-b2",
+        "prompt": "Dalam antrean kantin, waktu tunggu 1 orang rata-rata 40 detik. Jika ada 6 orang di depanmu, perkiraan waktu tunggu dengan pola tersebut adalah...",
+        "options": ["2 menit", "3 menit", "4 menit", "5 menit"],
+        "correctIndex": 2,
+        "explanation": "6 orang x 40 detik = 240 detik. Karena 1 menit = 60 detik, maka 240 / 60 = 4 menit.",
+        "cognitive": "menerapkan",
+        "difficulty": 2,
+        "hint": "Kalikan 6 dengan 40 detik, lalu ubah detik menjadi menit."
+      },
+      {
+        "id": "z1-b3",
+        "prompt": "Urutan yang tepat saat memecahkan proyek mading digital kelas menggunakan berpikir komputasional adalah...",
+        "options": [
+          "Langsung menggambar -> Mengabaikan topik -> Menyerah",
+          "Memecah tugas (artikel, desain, foto) -> Mencari template berulang -> Fokus pada isi penting -> Menyusun jadwal terurut",
+          "Menyusun jadwal tanpa tahu isi -> Menghapus semua gambar",
+          "Mengumpulkan semua detail tidak penting -> Tidak membagi tugas"
+        ],
+        "correctIndex": 1,
+        "explanation": "Urutan tersebut menggabungkan Dekomposisi (pecah tugas), Pengenalan Pola (template), Abstraksi (isi penting), dan Algoritma (jadwal terurut).",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Cari jawaban yang mencakup dekomposisi, pola, abstraksi, dan algoritma secara berurutan."
+      }
+    ]
+  }
+}

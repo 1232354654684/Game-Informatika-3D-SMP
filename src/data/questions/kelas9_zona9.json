@@ -1,0 +1,217 @@
+{
+  "id": "zona-9",
+  "npc": {
+    "name": "Kapten Siber",
+    "role": "Komandan Benteng Keamanan",
+    "avatarColor": "#dc2626",
+    "greeting": "Siaga! Selamat datang di Benteng Keamanan. Di dunia digital yang serba terhubung, kamu harus pintar melindungi akun dan datamu dari ancaman siber.",
+    "guideSummary": "Keamanan siber adalah upaya melindungi perangkat, jaringan, dan data pribadi dari akses tidak sah. Siswa kelas 9 harus bisa mengenali phishing, membuat sandi kuat, dan memahami enkripsi dasar.",
+    "keyPoints": [
+      "Password Kuat: Minimal 12 karakter kombinasi huruf besar, kecil, angka, dan simbol; hindari tanggal lahir!",
+      "2FA (Two-Factor Authentication): Lapisan keamanan kedua seperti kode OTP atau aplikasi autentikator.",
+      "Phishing: Penipuan lewat pesan/tautan palsu yang menyamar sebagai pihak resmi untuk mencuri akun.",
+      "Enkripsi Sederhana: Mengubah pesan asli (plaintext) menjadi sandi acak (ciphertext), misalnya Caesar Cipher."
+    ]
+  },
+  "questions": [
+    {
+      "id": "z9-q1",
+      "prompt": "Manakah kombinasi kata sandi (password) berikut yang PALING kuat dan sulit ditebak?",
+      "options": [
+        "12345678",
+        "budi2011",
+        "P@s1rPut1h#92!",
+        "qwertyuiop"
+      ],
+      "correctIndex": 2,
+      "explanation": "P@s1rPut1h#92! memadukan huruf besar, huruf kecil, angka, simbol, panjang >12 karakter, dan tidak memakai data pribadi mudah ditebak.",
+      "cognitive": "memahami",
+      "difficulty": 1,
+      "hint": "Cari sandi yang panjang serta mencampur huruf besar, kecil, angka, dan simbol."
+    },
+    {
+      "id": "z9-q2",
+      "prompt": "Kamu mendapat pesan WhatsApp dari nomor asing: 'Selamat! Kamu menang kuota 50GB gratis, klik bit.ly/klaim-sekarang dan masukkan password emailmu'. Tindakan ini merupakan serangan...",
+      "options": ["Phishing", "Backup Data", "Defragmentasi", "Enkripsi"],
+      "correctIndex": 0,
+      "explanation": "Phishing adalah upaya penipuan dengan iming-iming hadiah atau ancaman mendesak agar korban menyerahkan data sensitif melalui tautan palsu.",
+      "cognitive": "memahami",
+      "difficulty": 1,
+      "hint": "Berasal dari kata 'fishing' (memancing korban agar memasukkan data pribadi)."
+    },
+    {
+      "id": "z9-q3",
+      "prompt": "Fungsi utama mengaktifkan Autentikasi Dua Faktor (2FA) pada akun media sosial atau email adalah...",
+      "options": [
+        "Membuat internet menjadi lebih cepat",
+        "Menambah lapisan keamanan kedua (seperti kode OTP) meski password bocor",
+        "Menghapus semua riwayat chat secara otomatis",
+        "Mengubah tampilan layar menjadi mode gelap"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dengan 2FA, pencuri tidak bisa langsung masuk hanya dengan password karena masih membutuhkan kode verifikasi kedua.",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Ingat arti 'Two-Factor' — butuh dua bukti berbeda untuk masuk akun."
+    },
+    {
+      "id": "z9-q4",
+      "prompt": "Pada alamat situs web belanja atau sekolah, tanda gembok dan awalan 'https://' menunjukkan bahwa...",
+      "options": [
+        "Situs tersebut gratis tanpa kuota",
+        "Komunikasi antara browser dan server terenkripsi sehingga lebih aman",
+        "Situs tersebut pasti bebas dari iklan",
+        "Situs hanya bisa dibuka di laptop"
+      ],
+      "correctIndex": 1,
+      "explanation": "Huruf 's' pada HTTPS (Hypertext Transfer Protocol Secure) menandakan data yang dikirim sudah dienkripsi menggunakan SSL/TLS.",
+      "cognitive": "mengingat",
+      "difficulty": 2,
+      "hint": "Huruf 'S' pada HTTPS adalah singkatan dari Secure."
+    },
+    {
+      "id": "z9-q5",
+      "prompt": "Menggunakan Caesar Cipher dengan pergeseran +2 huruf ke kanan (A->C, B->D, dst.), kata 'AMAN' berubah menjadi...",
+      "options": ["CNCP", "COCP", "BPBO", "ZLYM"],
+      "correctIndex": 1,
+      "explanation": "A+2=C, M+2=O, A+2=C, N+2=P. Jadi 'AMAN' terenkripsi menjadi 'COCP'.",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Geser setiap huruf 2 langkah maju di alfabet: A->B->C, M->N->O, N->O->P."
+    },
+    {
+      "id": "z9-q6",
+      "prompt": "Mengapa kita sebaiknya TIDAK menggunakan Wi-Fi publik gratis tanpa pengamanan saat mengakses akun bank atau akun sekolah yang penting?",
+      "options": [
+        "Karena layar HP menjadi redup",
+        "Karena data di jaringan terbuka rentan disadap pihak lain di jaringan yang sama",
+        "Karena Wi-Fi publik menghabiskan baterai 10x lebih cepat",
+        "Karena Wi-Fi publik hanya mendukung gambar hitam putih"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jaringan Wi-Fi publik tanpa enkripsi dapat dimanfaatkan penyerang untuk melakukan penyadapan lalu lintas data (sniffing) atau membuat hotspot tiruan.",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Pikirkan keamanan data yang lewat di jaringan terbuka yang dipakai banyak orang asing."
+    },
+    {
+      "id": "z9-q7",
+      "prompt": "Sebuah file tugas sekolah tiba-tiba berubah ekstensinya menjadi '.locked' dan muncul pesan meminta tebusan uang agar file bisa dibuka kembali. Jenis malware ini adalah...",
+      "options": ["Adware", "Ransomware", "Spyware", "Cookie"],
+      "correctIndex": 1,
+      "explanation": "Ransomware mengenkripsi file korban dan meminta uang tebusan (ransom) untuk membuka kuncinya.",
+      "cognitive": "mengingat",
+      "difficulty": 3,
+      "hint": "Berasal dari kata bahasa Inggris 'ransom' yang artinya tebusan."
+    },
+    {
+      "id": "z9-q8",
+      "prompt": "Jika kamu menerima file lampiran 'Nilai_Rapor.pdf.exe' dari pengirim tak dikenal, langkah paling aman yang harus dilakukan adalah...",
+      "options": [
+        "Langsung klik dua kali untuk melihat nilainya",
+        "Kirimkan ke grup kelas supaya teman ikut mengecek",
+        "Jangan dibuka, periksa ekstensi '.exe' yang mencurigakan, lalu hapus/laporkan",
+        "Ubah namanya menjadi '.jpg' lalu buka"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ekstensi ganda berakhir '.exe' adalah program eksekusi berbahaya yang menyamar sebagai PDF. Jangan pernah menjalankannya!",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "File PDF asli tidak berakhiran '.exe' (program aplikasi Windows)."
+    }
+  ],
+  "miniGame": {
+    "type": "debug-bug",
+    "title": "Debug Si Bug: Celah Keamanan Kode Login",
+    "instruction": "Periksa blok logika login berikut! Klik baris yang mengandung CELAH KEAMANAN (bug), lalu pilih perbaikan yang aman.",
+    "rounds": [
+      {
+        "title": "Celah 1: Pengecekan Autentikasi",
+        "codeLines": [
+          "1. input_user = baca_username()",
+          "2. input_pass = baca_password()",
+          "3. JIKA input_pass == \"123456\" MAKA izinkan_masuk()",
+          "4. TAMPILKAN \"Selamat datang di akun Anda\""
+        ],
+        "bugLineIndex": 2,
+        "fixOptions": [
+          "JIKA verifikasi_hash(input_user, input_pass) DAN cek_2FA() MAKA izinkan_masuk()",
+          "JIKA input_user != \"\" MAKA izinkan_masuk() tanpa password",
+          "Simpan password semua siswa di file teks publik"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Password tidak boleh ditulis langsung (hardcode '123456') di kode! Gunakan verifikasi hash yang tersimpan aman dan cek 2FA."
+      },
+      {
+        "title": "Celah 2: Batas Percobaan Login (Brute Force)",
+        "codeLines": [
+          "1. percobaan = 0",
+          "2. SELAMA password_salah == BENAR:",
+          "3.   percobaan = percobaan + 1",
+          "4.   izinkan_coba_lagi_selamanya()"
+        ],
+        "bugLineIndex": 3,
+        "fixOptions": [
+          "JIKA percobaan >= 5 MAKA kunci_sementara(5_menit) DAN beri_peringatan()",
+          "Hapus akun langsung pada kesalahan pertama",
+          "Tampilkan password asli di layar agar pengguna ingat"
+        ],
+        "correctFixIndex": 0,
+        "explanation": "Mengizinkan percobaan password tanpa batas memudahkan serangan Brute Force. Batasi percobaan (rate limiting) misalnya maksimal 5 kali!"
+      }
+    ],
+    "xpReward": 140
+  },
+  "boss": {
+    "title": "Tantangan Bos: Uji Etis Penjaga Benteng",
+    "bossName": "Phantom Siber",
+    "description": "Phantom Siber meluncurkan serangan simulasi phishing dan enkripsi. Hentikan semuanya dalam 90 detik!",
+    "timeLimitSeconds": 90,
+    "badgeId": "badge-z9-keamanan",
+    "badgeName": "Perisai Siber Muda",
+    "xpReward": 240,
+    "coinReward": 120,
+    "questions": [
+      {
+        "id": "z9-b1",
+        "prompt": "Kamu mendapat ciphertext Caesar Cipher 'KDOOR' dengan pergeseran enkripsi +3. Untuk mendekripsi (kembali ke pesan asli), geser -3 huruf ke kiri. Pesan aslinya adalah...",
+        "options": ["HALLO", "HELLO", "HALO!", "KELAS"],
+        "correctIndex": 0,
+        "explanation": "Geser setiap huruf mundur 3 langkah: K(-3)=H, D(-3)=A, O(-3)=L, O(-3)=L, R(-3)=O. Jadi pesan aslinya adalah HALLO.",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Hitung mundur 3 huruf: K->J->I->H, D->C->B->A, O->N->M->L, R->Q->P->O."
+      },
+      {
+        "id": "z9-b2",
+        "prompt": "Perhatikan domain link berikut: 'https://akun-belajarku-id.cek-hadiah.xyz/login'. Mengapa link ini patut dicurigai sebagai phishing?",
+        "options": [
+          "Karena menggunakan huruf kecil semua",
+          "Karena domain utamanya adalah 'cek-hadiah.xyz', bukan domain resmi sekolah/pemerintah (.sch.id / .go.id)",
+          "Karena diawali dengan https://",
+          "Karena panjangnya lebih dari 10 huruf"
+        ],
+        "correctIndex": 1,
+        "explanation": "Penyerang sering menaruh nama resmi di bagian depan (subdomain) untuk mengelabui, padahal domain aslinya ada tepat sebelum tanda '/' pertama.",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Lihat bagian paling akhir sebelum '/login' — itulah domain pemilik situs sebenarnya."
+      },
+      {
+        "id": "z9-b3",
+        "prompt": "Kebiasaan paling aman agar file tugas penting tidak hilang jika laptop tiba-tiba rusak atau terkena ransomware adalah menerapkan prinsip backup 3-2-1, yaitu...",
+        "options": [
+          "Menyimpan 3 salinan data di 2 media berbeda dan 1 salinan di luar lokasi/cloud",
+          "Mengubah password 3 kali sehari pada pukul 2 dan 1",
+          "Menghapus file lama setiap 3 hari sekali",
+          "Membeli 3 laptop yang sama"
+        ],
+        "correctIndex": 0,
+        "explanation": "Aturan 3-2-1: 3 salinan data, di 2 jenis media penyimpanan berbeda (mis. laptop + flashdisk), dan 1 salinan disimpan terpisah/cloud.",
+        "cognitive": "memahami",
+        "difficulty": 2,
+        "hint": "Angka 3-2-1 merujuk pada jumlah salinan, jenis media, dan lokasi penyimpanan terpisah."
+      }
+    ]
+  }
+}

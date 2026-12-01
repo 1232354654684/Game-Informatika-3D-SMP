@@ -1,0 +1,89 @@
+{
+  "jatuhBangunDemo": {
+    "type": "jatuh-bangun",
+    "title": "Jatuh Bangun: Tangga Perangkat Keras & Jaringan",
+    "instruction": "Jawab dengan benar untuk naik ke puncak tangga! Jawaban salah membuat karakter terpeleset turun 1 anak tangga.",
+    "rounds": [
+      {
+        "prompt": "Komponen komputer yang bertugas memproses seluruh instruksi dan perhitungan (otak komputer) adalah...",
+        "options": ["CPU (Processor)", "Monitor", "Printer", "Mouse"],
+        "correctIndex": 0,
+        "explanation": "CPU (Central Processing Unit) adalah unit pemroses utama yang menjalankan instruksi program."
+      },
+      {
+        "prompt": "Memori sementara yang menyimpan data aplikasi yang sedang berjalan dan isinya hilang saat listrik mati adalah...",
+        "options": ["Harddisk / SSD", "RAM", "Flashdisk", "ROM"],
+        "correctIndex": 1,
+        "explanation": "RAM (Random Access Memory) bersifat volatile — hanya menyimpan data sementara selama perangkat menyala."
+      },
+      {
+        "prompt": "Perangkat yang berfungsi mengubah sinyal digital menjadi tampilan visual pada layar adalah...",
+        "options": ["Keyboard", "Scanner", "Monitor", "Mikrofon"],
+        "correctIndex": 2,
+        "explanation": "Monitor adalah perangkat keluaran (output) visual."
+      },
+      {
+        "prompt": "Alamat unik berupa angka (misal 192.168.1.1) yang diberikan pada perangkat di dalam jaringan komputer disebut...",
+        "options": ["URL", "IP Address", "HTML", "Pixel"],
+        "correctIndex": 1,
+        "explanation": "IP Address (Internet Protocol Address) berfungsi sebagai alamat identitas perangkat agar paket data sampai ke tujuan."
+      },
+      {
+        "prompt": "Jaringan komputer yang mencakup area kecil seperti satu ruang lab komputer atau satu gedung sekolah disebut...",
+        "options": ["WAN", "MAN", "LAN", "GAN"],
+        "correctIndex": 2,
+        "explanation": "LAN (Local Area Network) menghubungkan perangkat dalam cakupan area lokal seperti sekolah atau rumah."
+      }
+    ],
+    "xpReward": 130
+  },
+  "lariKilatDemo": {
+    "type": "lari-kilat",
+    "title": "Lari Kilat: Gerbang Literasi & Etika Digital",
+    "instruction": "Arahkan pelari ke jalur jawaban yang BENAR (kiri / tengah / kanan) sebelum menabrak gerbang!",
+    "rounds": [
+      {
+        "prompt": "Agar terhindar dari berita bohong (hoaks), langkah pertama sebelum membagikan informasi adalah...",
+        "lanes": ["Langsung bagikan ke semua grup", "Cek kebenaran sumber & fakta", "Tambahkan judul provokatif"],
+        "correctLane": 1,
+        "explanation": "Selalu verifikasi sumber resmi dan cek fakta sebelum menyebarkan berita."
+      },
+      {
+        "prompt": "Manakah contoh etika berkomunikasi (netiket) yang baik di grup kelas?",
+        "lanes": ["Menulis semua pesan HURUF KAPITAL", "Menggunakan bahasa sopan dan salam", "Mengirim spam stiker tengah malam"],
+        "correctLane": 1,
+        "explanation": "Menulis dengan bahasa santun dan menghargai waktu istirahat orang lain adalah bagian dari netiket."
+      },
+      {
+        "prompt": "Menggunakan foto karya fotografer lain tanpa izin dan mengakuinya sebagai karya sendiri melanggar...",
+        "lanes": ["Hak Cipta", "Kecepatan Wi-Fi", "Resolusi Layar"],
+        "correctLane": 0,
+        "explanation": "Karya digital dilindungi Hak Cipta; kita wajib mencantumkan sumber atau meminta izin sesuai lisensi."
+      },
+      {
+        "prompt": "Ekstensi file standar untuk dokumen teks pengolah kata modern adalah...",
+        "lanes": [".mp3", ".docx", ".png"],
+        "correctLane": 1,
+        "explanation": "Format .docx adalah format dokumen pengolah kata, .mp3 untuk audio, dan .png untuk gambar."
+      }
+    ],
+    "xpReward": 130
+  },
+  "robotGridDemo": {
+    "type": "robot-grid",
+    "title": "Teka-Teki Robot Grid: Arahkan Robot ke Bendera Data",
+    "instruction": "Susun blok perintah agar Robot Blok mencapai bendera hijau tanpa menabrak balok penghalang!",
+    "gridSize": 5,
+    "start": { "x": 0, "y": 4, "dir": "N" },
+    "goal": { "x": 3, "y": 1 },
+    "obstacles": [
+      { "x": 0, "y": 2 },
+      { "x": 1, "y": 2 },
+      { "x": 2, "y": 2 },
+      { "x": 2, "y": 0 },
+      { "x": 3, "y": 3 }
+    ],
+    "maxCommands": 12,
+    "xpReward": 140
+  }
+}

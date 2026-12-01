@@ -1,0 +1,198 @@
+{
+  "id": "zona-5",
+  "npc": {
+    "name": "Kak Dara",
+    "role": "Analis Lab Data",
+    "avatarColor": "#059669",
+    "greeting": "Selamat datang di Lab Data! Di sini angka-angka mentah kita olah menjadi informasi cerdas lewat spreadsheet dan grafik.",
+    "guideSummary": "Analisis data membantu kita mengambil keputusan berdasarkan fakta. Di kelas 8, kamu belajar mengumpulkan data, mengolahnya dengan fungsi spreadsheet, dan menampilkannya dalam grafik yang mudah dibaca.",
+    "keyPoints": [
+      "Sel & Rentang (Range): Alamat sel seperti A1 (kolom A baris 1) dan rentang seperti B2:B10.",
+      "Fungsi Dasar: SUM (menjumlahkan), AVERAGE (rata-rata), MAX/MIN (terbesar/terkecil), COUNT (banyak data angka).",
+      "Visualisasi Data: Diagram batang untuk perbandingan, diagram garis untuk tren waktu, diagram lingkaran untuk persentase.",
+      "Sort & Filter: Mengurutkan data dari terbesar/terkecil dan menyaring data sesuai kriteria."
+    ]
+  },
+  "questions": [
+    {
+      "id": "z5-q1",
+      "prompt": "Pertemuan antara kolom C dan baris ke-5 pada aplikasi spreadsheet (seperti Excel atau Google Sheets) disebut sel...",
+      "options": ["5C", "C5", "C-5", "R5C3"],
+      "correctIndex": 1,
+      "explanation": "Penamaan alamat sel pada spreadsheet selalu diawali huruf kolom diikuti angka baris, yaitu C5.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Ingat aturannya: Huruf Kolom dulu, baru Nomor Baris."
+    },
+    {
+      "id": "z5-q2",
+      "prompt": "Setiap penulisan rumus atau fungsi di dalam aplikasi pengolah angka (spreadsheet) harus selalu diawali dengan tanda...",
+      "options": ["Tanda tanya (?)", "Tanda pagar (#)", "Sama dengan (=)", "Bintang (*)"],
+      "correctIndex": 2,
+      "explanation": "Tanda sama dengan (=) memberi tahu spreadsheet bahwa isi sel adalah rumus yang harus dihitung, bukan teks biasa.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Tanda ini biasa digunakan di akhir persamaan matematika."
+    },
+    {
+      "id": "z5-q3",
+      "prompt": "Rumus yang tepat untuk menghitung rata-rata nilai ulangan Informatika yang berada di sel B2 sampai B9 adalah...",
+      "options": [
+        "=SUM(B2:B9)",
+        "=AVERAGE(B2:B9)",
+        "=COUNT(B2:B9)",
+        "=MAX(B2:B9)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fungsi AVERAGE digunakan untuk menghitung nilai rata-rata dari suatu rentang sel.",
+      "cognitive": "memahami",
+      "difficulty": 1,
+      "hint": "Dalam bahasa Inggris, rata-rata adalah 'average'."
+    },
+    {
+      "id": "z5-q4",
+      "prompt": "Kamu ingin melihat perkembangan suhu udara harian selama 7 hari berturut-turut agar terlihat naik atau turunnya. Jenis grafik yang paling cocok adalah...",
+      "options": [
+        "Diagram Garis (Line Chart)",
+        "Diagram Lingkaran (Pie Chart)",
+        "Tabel Teks Panjang",
+        "Scatter Tanpa Garis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Diagram garis sangat efektif menampilkan tren perubahan data dari waktu ke waktu.",
+      "cognitive": "memahami",
+      "difficulty": 2,
+      "hint": "Grafik yang menghubungkan titik waktu demi waktu membentuk garis naik-turun."
+    },
+    {
+      "id": "z5-q5",
+      "prompt": "Jika sel A1=10, A2=20, A3=30, maka hasil dari rumus =MAX(A1:A3) - MIN(A1:A3) adalah...",
+      "options": ["10", "20", "30", "60"],
+      "correctIndex": 1,
+      "explanation": "MAX(A1:A3) menghasilkan 30 dan MIN(A1:A3) menghasilkan 10. Jadi 30 - 10 = 20.",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Cari nilai terbesar lalu kurangi dengan nilai terkecil."
+    },
+    {
+      "id": "z5-q6",
+      "prompt": "OSIS ingin menampilkan persentase pilihan ekstrakurikuler favorit siswa (Futsal 40%, Basket 25%, Robotik 35%) dalam satu kesatuan 100%. Grafik terbaiknya adalah...",
+      "options": [
+        "Diagram Garis",
+        "Diagram Lingkaran (Pie Chart)",
+        "Diagram Radar",
+        "Histogram"
+      ],
+      "correctIndex": 1,
+      "explanation": "Diagram lingkaran ideal untuk menunjukkan proporsi atau persentase bagian terhadap keseluruhan (100%).",
+      "cognitive": "menerapkan",
+      "difficulty": 2,
+      "hint": "Bentuknya bulat seperti kue yang dipotong sesuai persentase."
+    },
+    {
+      "id": "z5-q7",
+      "prompt": "Fungsi =IF(B2>=75, \"Tuntas\", \"Remedial\") dimasukkan pada sel C2. Jika B2 bernilai 75, maka hasil yang muncul di C2 adalah...",
+      "options": ["Remedial", "75", "Tuntas", "Error"],
+      "correctIndex": 2,
+      "explanation": "Syarat B2>=75 berarti lebih besar ATAU sama dengan 75. Karena 75 memenuhi syarat, maka nilai benar (\"Tuntas\") yang ditampilkan.",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "Perhatikan tanda >= (lebih besar atau sama dengan)."
+    },
+    {
+      "id": "z5-q8",
+      "prompt": "Dalam tabel data 500 siswa, wali kelas hanya ingin menampilkan siswa dari kelas 8B yang memiliki nilai di atas 85 tanpa menghapus data lainnya. Fitur spreadsheet yang dipakai adalah...",
+      "options": ["Merge Cells", "Filter", "Wrap Text", "Freeze Panes"],
+      "correctIndex": 1,
+      "explanation": "Fitur Filter menyaring baris data agar hanya baris yang memenuhi syarat tertentu yang ditampilkan sementara.",
+      "cognitive": "menerapkan",
+      "difficulty": 3,
+      "hint": "Artinya adalah 'penyaring' dalam bahasa Inggris."
+    }
+  ],
+  "miniGame": {
+    "type": "jodohkan-istilah",
+    "title": "Jodohkan Istilah: Rumus & Fitur Spreadsheet",
+    "instruction": "Pilih istilah fungsi di sisi kiri lalu jodohkan dengan kegunaan yang tepat di sisi kanan!",
+    "pairs": [
+      {
+        "id": "p1",
+        "term": "=SUM(A1:A5)",
+        "definition": "Menjumlahkan seluruh angka pada sel A1 sampai A5"
+      },
+      {
+        "id": "p2",
+        "term": "=AVERAGE(A1:A5)",
+        "definition": "Menghitung nilai rata-rata dari rentang sel A1 sampai A5"
+      },
+      {
+        "id": "p3",
+        "term": "=COUNT(A1:A5)",
+        "definition": "Menghitung banyaknya sel yang berisi data angka"
+      },
+      {
+        "id": "p4",
+        "term": "Sort Z -> A",
+        "definition": "Mengurutkan data dari nilai terbesar ke terkecil"
+      },
+      {
+        "id": "p5",
+        "term": "Pie Chart",
+        "definition": "Grafik lingkaran untuk menampilkan persentase bagian"
+      }
+    ],
+    "xpReward": 130
+  },
+  "boss": {
+    "title": "Tantangan Bos: Mesin Analisis Data Raksasa",
+    "bossName": "Sentinel Data",
+    "description": "Sentinel Data menguji kemampuanmu membaca rumus spreadsheet dan menentukan validitas data dalam 90 detik!",
+    "timeLimitSeconds": 90,
+    "badgeId": "badge-z5-data",
+    "badgeName": "Maestro Lab Data",
+    "xpReward": 220,
+    "coinReward": 110,
+    "questions": [
+      {
+        "id": "z5-b1",
+        "prompt": "Sel D1 berisi 10, D2 berisi teks \"Absen\", D3 berisi 20, D4 kosong. Hasil dari =COUNT(D1:D4) adalah...",
+        "options": ["4", "3", "2", "1"],
+        "correctIndex": 2,
+        "explanation": "Fungsi COUNT hanya menghitung sel yang berisi angka. Di rentang D1:D4 hanya ada 2 sel berisi angka (10 dan 20).",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Ingat: COUNT hanya menghitung sel berisi ANGKA, bukan teks atau sel kosong."
+      },
+      {
+        "id": "z5-b2",
+        "prompt": "Mengapa sebelum membuat grafik kita perlu membersihkan data (data cleaning), seperti menghapus duplikat atau salah ketik?",
+        "options": [
+          "Agar warna grafik otomatis menjadi merah",
+          "Supaya hasil analisis akurat dan tidak menyesatkan kesimpulan",
+          "Karena spreadsheet tidak bisa menyimpan huruf kapital",
+          "Agar ukuran file menjadi lebih besar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Data kotor (duplikat/salah ketik) membuat perhitungan SUM/AVERAGE keliru sehingga menghasilkan kesimpulan yang salah.",
+        "cognitive": "memahami",
+        "difficulty": 2,
+        "hint": "Pikirkan dampak jika ada satu nilai tercatat dua kali pada rata-rata nilai kelas."
+      },
+      {
+        "id": "z5-b3",
+        "prompt": "Jika harga barang di B2 adalah 15000 dan jumlah beli di C2 adalah 3, rumus untuk menghitung total bayar setelah diskon 10% adalah...",
+        "options": [
+          "=B2+C2*0.9",
+          "=(B2*C2)*0.9",
+          "=SUM(B2,C2)*10%",
+          "=B2*C2-10"
+        ],
+        "correctIndex": 1,
+        "explanation": "Total harga adalah B2*C2. Diskon 10% berarti kita membayar 90% (0.9), sehingga rumusnya =(B2*C2)*0.9.",
+        "cognitive": "menerapkan",
+        "difficulty": 3,
+        "hint": "Kalikan harga dengan jumlah dulu, lalu kalikan dengan 90% (0.9)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "InfoVerse SMP",
+  "description": "Game petualangan edukasi 3D Informatika SMP kelas 7, 8, dan 9 Kurikulum Merdeka (Fase D).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,47 @@
+{
+  "_panduan_guru": "Salin struktur di bawah ini untuk mengisi zona yang masih kosong di src/data/zonesRegistry.ts. Pastikan setiap zona memiliki 1 NPC, 8 soal (dengan kunci jawaban, penjelasan, cognitive: mengingat/memahami/menerapkan, difficulty: 1/2/3, hint), 1 miniGame, dan 1 boss.",
+  "id": "zona-contoh",
+  "npc": {
+    "name": "Nama NPC Pemandu",
+    "role": "Peran NPC",
+    "avatarColor": "#0284c7",
+    "greeting": "Kalimat sapaan ramah untuk siswa.",
+    "guideSummary": "Ringkasan materi bab ini dalam 2-3 kalimat.",
+    "keyPoints": [
+      "Poin materi 1",
+      "Poin materi 2",
+      "Poin materi 3",
+      "Poin materi 4"
+    ]
+  },
+  "questions": [
+    {
+      "id": "contoh-q1",
+      "prompt": "Tulis pertanyaan pilihan ganda di sini...",
+      "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+      "correctIndex": 0,
+      "explanation": "Penjelasan singkat mengapa Pilihan A benar.",
+      "cognitive": "mengingat",
+      "difficulty": 1,
+      "hint": "Petunjuk singkat jika siswa sering salah."
+    }
+  ],
+  "miniGame": {
+    "type": "susun-algoritma",
+    "title": "Judul Mini-Game",
+    "instruction": "Instruksi singkat untuk siswa.",
+    "correctSteps": ["Langkah 1", "Langkah 2", "Langkah 3"],
+    "xpReward": 120
+  },
+  "boss": {
+    "title": "Judul Tantangan Bos",
+    "bossName": "Nama Bos Zona",
+    "description": "Deskripsi singkat tantangan akhir zona.",
+    "timeLimitSeconds": 90,
+    "badgeId": "badge-contoh",
+    "badgeName": "Nama Lencana",
+    "xpReward": 200,
+    "coinReward": 100,
+    "questions": []
+  }
+}
